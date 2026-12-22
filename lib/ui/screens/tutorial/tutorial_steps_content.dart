@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:network_info_plus/network_info_plus.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 class TutorialStep extends StatelessWidget {
   final int number;
@@ -73,37 +72,6 @@ class TutorialPhoneIpStep extends StatelessWidget {
   }
 }
 
-class TutorialLinkText extends StatelessWidget {
-  final String text;
-  final String url;
-  final TextStyle style;
-
-  const TutorialLinkText({
-    super.key,
-    required this.text,
-    required this.url,
-    required this.style,
-  });
-
-  Future<void> _openUrl() async {
-    final uri = Uri.parse(url);
-    if (await canLaunchUrl(uri)) {
-      await launchUrl(uri, mode: LaunchMode.externalApplication);
-    }
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return InkWell(
-      onTap: _openUrl,
-      child: Text(text, style: style),
-    );
-  }
-}
-
-/// Repository URL: setup guide and controller profile download.
-const String tutorialRepoUrl = 'https://github.com/marcowindt/WiiMoteDSU';
-
 class TutorialStepsContent extends StatelessWidget {
   const TutorialStepsContent({super.key});
 
@@ -116,7 +84,6 @@ class TutorialStepsContent extends StatelessWidget {
           height: 1.4,
         ) ??
         const TextStyle();
-    final boldStyle = bodyStyle.copyWith(fontWeight: FontWeight.w600);
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 24.0),
       child: Column(
@@ -153,7 +120,6 @@ class TutorialStepsContent extends StatelessWidget {
                 text: 'Add a new DSU server entry.',
                 style: bodyStyle,
               ),
-              TutorialPhoneIpStep(bodyStyle: bodyStyle),
               TutorialStep(
                 number: 6,
                 text:
@@ -167,39 +133,10 @@ class TutorialStepsContent extends StatelessWidget {
                     'With this app open, select "DSUClient/0/[your_description]" (your phone) as the input device.',
                 style: bodyStyle,
               ),
-              const SizedBox(height: 8),
-              Text(
-                '8. Map the buttons in Dolphin, or download the controller profile:',
-                style: boldStyle,
-              ),
-              const SizedBox(height: 6),
-              Padding(
-                padding: const EdgeInsets.only(left: 12.0),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      '• Map buttons manually in your client\'s controller config, or',
-                      style: bodyStyle,
-                    ),
-                    const SizedBox(height: 6),
-                    Text(
-                      '• Download a controller profile from the repository:',
-                      style: bodyStyle,
-                    ),
-                    const SizedBox(height: 6),
-                    TutorialLinkText(
-                      text:
-                          'Open repository (setup guide and profile download)',
-                      url: tutorialRepoUrl,
-                      style: bodyStyle.copyWith(
-                        color: theme.colorScheme.primary,
-                        decoration: TextDecoration.underline,
-                        fontWeight: FontWeight.w500,
-                      ),
-                    ),
-                  ],
-                ),
+              TutorialStep(
+                number: 8,
+                text: 'Map the buttons in your client\'s controller settings.',
+                style: bodyStyle,
               ),
               const SizedBox(height: 24),
             ],

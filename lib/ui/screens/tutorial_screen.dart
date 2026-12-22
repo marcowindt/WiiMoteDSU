@@ -25,7 +25,7 @@ class _TutorialScreenState extends State<TutorialScreen> {
       icon: Icons.info_outline,
       title: 'Not for a real game console',
       body:
-          'Designed for compatible emulators only—not for an actual game console.',
+          'Designed for DSU-compatible applications only—not for an actual game console.',
     ),
     TutorialSlide(
       icon: Icons.settings,
