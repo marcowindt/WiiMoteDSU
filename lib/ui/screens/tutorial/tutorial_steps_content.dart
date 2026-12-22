@@ -109,24 +109,24 @@ class TutorialStepsContent extends StatelessWidget {
               ),
               TutorialStep(
                 number: 2,
-                text:
-                    'Look for alternative input sources or DSU client settings and enable them.',
+                text: 'Click Alternate Input Sources.',
                 style: bodyStyle,
               ),
               TutorialStep(number: 3, text: 'Check Enable.', style: bodyStyle),
               TutorialStep(number: 4, text: 'Click Add.', style: bodyStyle),
               TutorialStep(
                 number: 5,
-                text: 'Add a new DSU server entry.',
-                style: bodyStyle,
-              ),
-              TutorialStep(
-                number: 6,
                 text:
                     'Enter your phone\'s IP address, port number 26760, and give it a description.',
                 style: bodyStyle,
               ),
               TutorialPhoneIpStep(bodyStyle: bodyStyle),
+              TutorialStep(
+                number: 6,
+                text:
+                    'Choose the emulated controller you want to use, then click Configure.',
+                style: bodyStyle,
+              ),
               TutorialStep(
                 number: 7,
                 text:
@@ -135,7 +135,7 @@ class TutorialStepsContent extends StatelessWidget {
               ),
               TutorialStep(
                 number: 8,
-                text: 'Map the buttons in your client\'s controller settings.',
+                text: 'Map the buttons.',
                 style: bodyStyle,
               ),
               const SizedBox(height: 24),
