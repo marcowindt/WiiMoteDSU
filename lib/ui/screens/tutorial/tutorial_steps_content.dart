@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:network_info_plus/network_info_plus.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 class TutorialStep extends StatelessWidget {
   final int number;
@@ -72,6 +73,38 @@ class TutorialPhoneIpStep extends StatelessWidget {
   }
 }
 
+class TutorialLinkText extends StatelessWidget {
+  final String text;
+  final String url;
+  final TextStyle style;
+
+  const TutorialLinkText({
+    super.key,
+    required this.text,
+    required this.url,
+    required this.style,
+  });
+
+  Future<void> _openUrl() async {
+    final uri = Uri.parse(url);
+    if (await canLaunchUrl(uri)) {
+      await launchUrl(uri, mode: LaunchMode.externalApplication);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return InkWell(
+      onTap: _openUrl,
+      child: Text(text, style: style),
+    );
+  }
+}
+
+/// Links to the profile file itself rather than the repository's main page.
+const String controllerProfileUrl =
+    'https://github.com/marcowindt/WiiMoteDSU/blob/master/WiiMoteDSU.ini';
+
 class TutorialStepsContent extends StatelessWidget {
   const TutorialStepsContent({super.key});
 
@@ -135,8 +168,30 @@ class TutorialStepsContent extends StatelessWidget {
               ),
               TutorialStep(
                 number: 8,
-                text: 'Map the buttons.',
+                text: 'Map the buttons, or load a controller profile:',
                 style: bodyStyle,
+              ),
+              Padding(
+                padding: const EdgeInsets.only(left: 24.0),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    TutorialLinkText(
+                      text: 'Download controller profile',
+                      url: controllerProfileUrl,
+                      style: bodyStyle.copyWith(
+                        color: theme.colorScheme.primary,
+                        decoration: TextDecoration.underline,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
+                    const SizedBox(height: 6),
+                    Text(
+                      'After loading the profile, select your phone as the input device again.',
+                      style: bodyStyle,
+                    ),
+                  ],
+                ),
               ),
               const SizedBox(height: 24),
             ],
