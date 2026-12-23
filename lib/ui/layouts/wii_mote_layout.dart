@@ -8,7 +8,7 @@ import 'package:wiimote_dsu/ui/one_two_buttons.dart';
 import 'package:wiimote_dsu/ui/buttons/button_rectangle.dart';
 
 class WiiMoteLayout extends StatelessWidget implements DeviceLayout {
-  static const String name = "WiiMoteDSU";
+  static const String name = "Remote";
   static const DeviceOrientation preferredOrientation =
       DeviceOrientation.portraitUp;
 

@@ -65,13 +65,13 @@ class WiiMoteDSUApp extends StatelessWidget {
       builder: (context, themeSettings, _) {
         return MaterialApp(
           debugShowCheckedModeBanner: false,
-          title: 'WiiMoteDSU',
+          title: 'DSU Remote',
           theme: AppThemes.lightTheme,
           darkTheme: themeSettings.useBlackWiiTheme
               ? AppThemes.blackWiiTheme
               : AppThemes.darkTheme,
           themeMode: themeSettings.themeMode,
-          home: _TutorialGate(title: 'WiiMoteDSU', preferences: preferences),
+          home: _TutorialGate(title: 'DSU Remote', preferences: preferences),
         );
       },
     );

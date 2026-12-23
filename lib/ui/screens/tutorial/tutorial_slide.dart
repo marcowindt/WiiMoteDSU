@@ -6,7 +6,7 @@ class TutorialSlide {
   final String title;
   final String body;
 
-  /// When true, this slide uses [TutorialConfigurePageContent] (Configure Dolphin + tap for details).
+  /// When true, this slide uses [TutorialConfigurePageContent] (Configure client + tap for details).
   final bool isConfigurePage;
 
   const TutorialSlide({
