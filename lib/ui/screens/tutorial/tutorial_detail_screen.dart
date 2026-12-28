@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:wiimote_dsu/ui/screens/tutorial/tutorial_steps_content.dart';
 
-/// Full-screen page that shows the Dolphin setup steps (used when user taps for details).
+/// Full-screen page that shows the client setup steps (used when user taps for details).
 class TutorialDetailScreen extends StatelessWidget {
   const TutorialDetailScreen({super.key});
 

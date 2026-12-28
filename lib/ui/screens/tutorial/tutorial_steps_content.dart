@@ -101,8 +101,9 @@ class TutorialLinkText extends StatelessWidget {
   }
 }
 
-/// Repository URL: setup guide and controller profile download.
-const String tutorialRepoUrl = 'https://github.com/marcowindt/WiiMoteDSU';
+/// Links to the profile file itself rather than the repository's main page.
+const String controllerProfileUrl =
+    'https://github.com/marcowindt/WiiMoteDSU/blob/master/WiiMoteDSU.ini';
 
 class TutorialStepsContent extends StatelessWidget {
   const TutorialStepsContent({super.key});
@@ -116,7 +117,6 @@ class TutorialStepsContent extends StatelessWidget {
           height: 1.4,
         ) ??
         const TextStyle();
-    final boldStyle = bodyStyle.copyWith(fontWeight: FontWeight.w600);
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 24.0),
       child: Column(
@@ -157,7 +157,7 @@ class TutorialStepsContent extends StatelessWidget {
               TutorialStep(
                 number: 6,
                 text:
-                    'Enter your phone\'s IP address, port number 26760, and give it a description.',
+                    'Choose the emulated controller you want to use, then click Configure.',
                 style: bodyStyle,
               ),
               TutorialPhoneIpStep(bodyStyle: bodyStyle),
@@ -167,36 +167,29 @@ class TutorialStepsContent extends StatelessWidget {
                     'With this app open, select "DSUClient/0/[your_description]" (your phone) as the input device.',
                 style: bodyStyle,
               ),
-              const SizedBox(height: 8),
-              Text(
-                '8. Map the buttons in Dolphin, or download the controller profile:',
-                style: boldStyle,
+              TutorialStep(
+                number: 8,
+                text: 'Map the buttons, or load a controller profile:',
+                style: bodyStyle,
               ),
-              const SizedBox(height: 6),
               Padding(
-                padding: const EdgeInsets.only(left: 12.0),
+                padding: const EdgeInsets.only(left: 24.0),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
-                      '• Map buttons manually in your client\'s controller config, or',
-                      style: bodyStyle,
-                    ),
-                    const SizedBox(height: 6),
-                    Text(
-                      '• Download a controller profile from the repository:',
-                      style: bodyStyle,
-                    ),
-                    const SizedBox(height: 6),
                     TutorialLinkText(
-                      text:
-                          'Open repository (setup guide and profile download)',
-                      url: tutorialRepoUrl,
+                      text: 'Download controller profile',
+                      url: controllerProfileUrl,
                       style: bodyStyle.copyWith(
                         color: theme.colorScheme.primary,
                         decoration: TextDecoration.underline,
                         fontWeight: FontWeight.w500,
                       ),
+                    ),
+                    const SizedBox(height: 6),
+                    Text(
+                      'After loading the profile, select your phone as the input device again.',
+                      style: bodyStyle,
                     ),
                   ],
                 ),

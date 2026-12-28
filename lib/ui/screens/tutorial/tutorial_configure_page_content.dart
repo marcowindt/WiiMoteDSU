@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:network_info_plus/network_info_plus.dart';
 import 'package:wiimote_dsu/ui/screens/tutorial/tutorial_slide.dart';
 
-/// Third tutorial page: Configure Dolphin summary + tap for detailed steps.
+/// Third tutorial page: Configure client summary + tap for detailed steps.
 class TutorialConfigurePageContent extends StatelessWidget {
   final bool isActive;
   final VoidCallback onShowDetails;
